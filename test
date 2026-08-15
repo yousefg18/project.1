@@ -1,0 +1,35 @@
+## Models
+
+* Image
+* User
+
+image
+
+- Title
+- Description
+- Price
+- Category
+- Available 
+
+{
+  "title": "Sunset Beach",
+  "description": "Beautiful sunset at the beach",
+  "price": 500,
+  "category": "Nature",
+  "available": true
+}
+
+
+user 
+
+- Name
+- Email
+- Password
+- Role
+
+{
+  "name": "Yousef",
+  "email": "yousef@gmail.com",
+  "password": "123456",
+  "role": "Customer"
+}
