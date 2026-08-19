@@ -1,0 +1,191 @@
+<section class="users-page">
+
+  <header class="page-header">
+    <div>
+      <small>USER MANAGEMENT</small>
+      <h1>Users</h1>
+      <p>Manage your gallery users.</p>
+    </div>
+
+    <div class="user-count">
+      <strong>{{ users().length }}</strong>
+      <span>Users</span>
+    </div>
+  </header>
+
+
+  @if (message()) {
+    <div class="message">
+      {{ message() }}
+    </div>
+  }
+
+
+  <div class="users-layout">
+
+    <!-- Users List -->
+
+    <section>
+
+      <h2>All Users</h2>
+
+      @if (loading()) {
+
+        <p class="loading">Loading users...</p>
+
+      } @else {
+
+        <div class="users-grid">
+
+          @for (user of users(); track user._id) {
+
+            <article class="user-card">
+
+              <div class="avatar">
+                {{ user.name.charAt(0).toUpperCase() }}
+              </div>
+
+              <div class="user-info">
+
+                <div class="user-title">
+                  <h3>{{ user.name }}</h3>
+
+                  <span
+                    [class.admin]="user.role === 'Admin'"
+                    [class.customer]="user.role === 'Customer'"
+                  >
+                    {{ user.role }}
+                  </span>
+                </div>
+
+                <p>{{ user.email }}</p>
+
+                <div class="actions">
+
+                  <button
+                    class="edit"
+                    type="button"
+                    (click)="startEdit(user)"
+                  >
+                    Edit
+                  </button>
+
+                  <button
+                    class="delete"
+                    type="button"
+                    (click)="deleteUser(user._id)"
+                  >
+                    Delete
+                  </button>
+
+                </div>
+
+              </div>
+
+            </article>
+
+          } @empty {
+
+            <div class="empty">
+              No Users Found
+            </div>
+
+          }
+
+        </div>
+
+      }
+
+    </section>
+
+
+    <!-- User Form -->
+
+    <aside class="form-card">
+
+      <small>
+        {{ editingUserId() ? 'EDIT USER' : 'NEW USER' }}
+      </small>
+
+      <h2>
+        {{ editingUserId() ? 'Edit User' : 'Add User' }}
+      </h2>
+
+      <form (ngSubmit)="saveUser()">
+
+        <label>Name</label>
+
+        <input
+          type="text"
+          name="name"
+          [(ngModel)]="form.name"
+          placeholder="User name"
+          required
+        >
+
+
+        <label>Email</label>
+
+        <input
+          type="email"
+          name="email"
+          [(ngModel)]="form.email"
+          placeholder="user@example.com"
+          required
+        >
+
+
+        <label>Password</label>
+
+        <input
+          type="password"
+          name="password"
+          [(ngModel)]="form.password"
+          placeholder="Password"
+          [required]="!editingUserId()"
+        >
+
+
+        <label>Role</label>
+
+        <select
+          name="role"
+          [(ngModel)]="form.role"
+        >
+          <option value="Customer">
+            Customer
+          </option>
+
+          <option value="Admin">
+            Admin
+          </option>
+        </select>
+
+
+        <button
+          class="save"
+          type="submit"
+        >
+          {{ editingUserId() ? 'Update User' : 'Add User' }}
+        </button>
+
+
+        @if (editingUserId()) {
+
+          <button
+            class="cancel"
+            type="button"
+            (click)="cancelEdit()"
+          >
+            Cancel
+          </button>
+
+        }
+
+      </form>
+
+    </aside>
+
+  </div>
+
+</section>

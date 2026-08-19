@@ -1,0 +1,38 @@
+<div class="app-layout">
+
+  <aside class="sidebar">
+
+    <div class="logo">
+      <span>GALLERY</span>
+      HUB
+    </div>
+
+    <nav>
+
+      <a
+        routerLink="/image"
+        routerLinkActive="active"
+      >
+        <span>🖼️</span>
+        Images
+      </a>
+
+      <a
+        routerLink="/user"
+        routerLinkActive="active"
+      >
+        <span>👤</span>
+        Users
+      </a>
+
+    </nav>
+
+  </aside>
+
+  <main class="main-content">
+
+    <router-outlet />
+
+  </main>
+
+</div>

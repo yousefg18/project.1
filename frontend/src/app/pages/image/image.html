@@ -1,0 +1,179 @@
+<section class="gallery">
+
+  <header>
+    <div>
+      <small>MY GALLERY</small>
+      <h1>Image Gallery</h1>
+      <p>Manage your images easily.</p>
+    </div>
+
+    <div class="count">
+      <strong>{{ images().length }}</strong>
+      <span>Images</span>
+    </div>
+  </header>
+
+  @if (message()) {
+    <div class="message">{{ message() }}</div>
+  }
+
+  <div class="layout">
+
+    <!-- Images -->
+
+    <section>
+
+      <h2>All Images</h2>
+
+      @if (loading()) {
+
+        <p>Loading...</p>
+
+      } @else {
+
+        <div class="grid">
+
+          @for (image of images(); track image._id) {
+
+            <article class="card">
+
+              <div class="photo">
+                <span>🖼️</span>
+
+                <b>{{ image.category }}</b>
+              </div>
+
+              <div class="content">
+
+                <div class="title">
+                  <h3>{{ image.title }}</h3>
+
+                  <small>
+                    {{ image.available ? 'Available' : 'Unavailable' }}
+                  </small>
+                </div>
+
+                <p>{{ image.description }}</p>
+
+                <strong class="price">
+                  {{ image.price }} EGP
+                </strong>
+
+                <div class="actions">
+
+                  <button
+                    class="edit"
+                    (click)="startEdit(image)"
+                  >
+                    Edit
+                  </button>
+
+                  <button
+                    class="delete"
+                    (click)="deleteImage(image._id)"
+                  >
+                    Delete
+                  </button>
+
+                </div>
+
+              </div>
+
+            </article>
+
+          } @empty {
+
+            <div class="empty">
+              No Images Found
+            </div>
+
+          }
+
+        </div>
+
+      }
+
+    </section>
+
+
+    <!-- Form -->
+
+    <aside class="form">
+
+      <small>
+        {{ editingImageId() ? 'EDIT IMAGE' : 'NEW IMAGE' }}
+      </small>
+
+      <h2>
+        {{ editingImageId() ? 'Edit Image' : 'Add Image' }}
+      </h2>
+
+      <form (ngSubmit)="saveImage()">
+
+        <label>Title</label>
+
+        <input
+          name="title"
+          [(ngModel)]="form.title"
+          required
+        >
+
+        <label>Description</label>
+
+        <textarea
+          name="description"
+          [(ngModel)]="form.description"
+          required
+        ></textarea>
+
+        <label>Price</label>
+
+        <input
+          type="number"
+          name="price"
+          [(ngModel)]="form.price"
+        >
+
+        <label>Category</label>
+
+        <select
+          name="category"
+          [(ngModel)]="form.category"
+        >
+          <option value="Nature">Nature</option>
+          <option value="Portrait">Portrait</option>
+          <option value="Abstract">Abstract</option>
+        </select>
+
+        <label class="check">
+          <input
+            type="checkbox"
+            name="available"
+            [(ngModel)]="form.available"
+          >
+          Available
+        </label>
+
+        <button class="save" type="submit">
+          {{ editingImageId() ? 'Update' : 'Add Image' }}
+        </button>
+
+        @if (editingImageId()) {
+
+          <button
+            class="cancel"
+            type="button"
+            (click)="cancelEdit()"
+          >
+            Cancel
+          </button>
+
+        }
+
+      </form>
+
+    </aside>
+
+  </div>
+
+</section>

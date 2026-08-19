@@ -1,0 +1,197 @@
+.gallery {
+  padding: 30px;
+  background: #f5f6fa;
+  min-height: 100vh;
+  font-family: Arial;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+header h1 {
+  margin: 5px 0;
+}
+
+header p {
+  color: #777;
+}
+
+header small,
+.form > small {
+  color: #6366f1;
+  font-weight: bold;
+}
+
+.count {
+  background: #6366f1;
+  color: white;
+  padding: 15px 25px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.count strong {
+  display: block;
+  font-size: 25px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 25px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.card,
+.form {
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+  overflow: hidden;
+}
+
+.photo {
+  height: 160px;
+  background: #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  font-size: 40px;
+}
+
+.photo b {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #6366f1;
+  color: white;
+  padding: 5px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+}
+
+.content {
+  padding: 15px;
+}
+
+.title {
+  display: flex;
+  justify-content: space-between;
+}
+
+.title h3 {
+  margin: 0;
+}
+
+.title small {
+  color: #16a34a;
+}
+
+.content p {
+  color: #777;
+  font-size: 13px;
+}
+
+.price {
+  color: #16a34a;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.actions button,
+.save,
+.cancel {
+  border: 0;
+  padding: 9px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.actions button {
+  flex: 1;
+  color: white;
+}
+
+.edit,
+.save {
+  background: #6366f1;
+}
+
+.delete {
+  background: #ef4444;
+}
+
+.form {
+  padding: 20px;
+}
+
+.form h2 {
+  margin: 8px 0 20px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+input,
+textarea,
+select {
+  padding: 9px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.check {
+  display: flex;
+  gap: 7px;
+}
+
+.check input {
+  width: auto;
+}
+
+.save,
+.cancel {
+  color: white;
+}
+
+.cancel {
+  background: #777;
+}
+
+.message,
+.empty {
+  padding: 15px;
+  margin-bottom: 15px;
+  background: white;
+  border-radius: 8px;
+}
+
+@media (max-width: 800px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

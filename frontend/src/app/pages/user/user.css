@@ -1,0 +1,264 @@
+.users-page {
+  padding: 30px;
+  min-height: 100vh;
+  background: #f5f6fa;
+  font-family: Arial, sans-serif;
+  color: #222;
+}
+
+/* Header */
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.page-header small,
+.form-card > small {
+  color: #6366f1;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.page-header h1 {
+  margin: 5px 0;
+  font-size: 30px;
+}
+
+.page-header p {
+  margin: 0;
+  color: #777;
+}
+
+.user-count {
+  padding: 15px 25px;
+  background: #6366f1;
+  color: white;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.user-count strong {
+  display: block;
+  font-size: 25px;
+}
+
+.user-count span {
+  font-size: 12px;
+}
+
+/* Message */
+
+.message {
+  padding: 12px;
+  margin-bottom: 20px;
+  background: #dcfce7;
+  color: #15803d;
+  border-radius: 8px;
+}
+
+/* Layout */
+
+.users-layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 25px;
+}
+
+.users-layout h2 {
+  margin-top: 0;
+}
+
+/* Users */
+
+.users-grid {
+  display: grid;
+  gap: 15px;
+}
+
+.user-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 18px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+}
+
+.avatar {
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #6366f1;
+  color: white;
+  border-radius: 50%;
+
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.user-info {
+  flex: 1;
+}
+
+.user-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-title h3 {
+  margin: 0;
+}
+
+.user-info p {
+  margin: 7px 0;
+  color: #777;
+  font-size: 13px;
+}
+
+/* Roles */
+
+.admin,
+.customer {
+  padding: 5px 9px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.admin {
+  background: #ede9fe;
+  color: #6d28d9;
+}
+
+.customer {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+/* Buttons */
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.actions button {
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+}
+
+.edit {
+  background: #6366f1;
+}
+
+.delete {
+  background: #ef4444;
+}
+
+/* Form */
+
+.form-card {
+  padding: 20px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+}
+
+.form-card h2 {
+  margin: 8px 0 20px;
+}
+
+.form-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.form-card label {
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.form-card input,
+.form-card select {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  outline: none;
+}
+
+.form-card input:focus,
+.form-card select:focus {
+  border-color: #6366f1;
+}
+
+.save,
+.cancel {
+  padding: 10px;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.save {
+  background: #6366f1;
+  color: white;
+}
+
+.cancel {
+  background: #777;
+  color: white;
+}
+
+.empty,
+.loading {
+  padding: 35px;
+  background: white;
+  border-radius: 10px;
+  text-align: center;
+  color: #777;
+}
+
+/* Responsive */
+
+@media (max-width: 800px) {
+  .users-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 550px) {
+  .users-page {
+    padding: 15px;
+  }
+
+  .page-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .user-count {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .user-title {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
